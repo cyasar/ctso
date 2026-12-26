@@ -28,11 +28,13 @@ h3{font-size:38px;font-weight:700;line-height:1.2;color:var(--lacivert)}
 .harita{position:absolute;inset:0;width:100%;height:100%}
 .kapak{background:#fff}
 .kapak .logo{position:absolute;left:84px;top:52px;width:430px}
-.kapak-metin{position:absolute;left:110px;top:352px;width:830px}
-.kapak h1{font-size:116px;color:var(--lacivert)}
+.kapak-metin{position:absolute;left:110px;top:250px;width:830px}
+.kapak-metin .sunan{font-size:28px;color:var(--soluk);margin-top:34px}
+.sunan b{display:block;font-size:44px;line-height:1.25;color:var(--lacivert)}
+.kapak h1{font-size:106px;color:var(--lacivert)}
 .kapak-metin p{font-size:38px;margin-top:38px;line-height:1.35}
-.kapak-metin .tarih{font-size:30px;color:var(--soluk);margin-top:26px}
-.atif{position:absolute;left:110px;bottom:36px;font-size:18px;color:var(--soluk)}
+.kapak-metin .tarih{font-size:28px;color:var(--soluk);margin-top:18px}
+.atif{position:absolute;left:110px;bottom:28px;font-size:18px;color:var(--soluk)}
 .rota{fill:none;stroke:var(--lacivert);stroke-width:4;stroke-dasharray:4 12;stroke-linecap:round}
 .harita text{font:650 30px Archivo;fill:#fff}
 .alinti{display:flex;flex-direction:column;justify-content:center}
@@ -56,7 +58,9 @@ h3{font-size:38px;font-weight:700;line-height:1.2;color:var(--lacivert)}
 .danisman{font-size:28px;color:var(--soluk)}
 .danisman b{display:block;font-size:38px;color:var(--lacivert)}
 .kimiz .danisman{margin:10px 0 0 14px}
-.son .danisman{position:absolute;left:436px;bottom:190px;color:#cfdbf2}
+.kimiz .danisman+.danisman{margin-top:34px}
+.kisiler{position:absolute;left:436px;bottom:130px;height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.son .danisman{color:#cfdbf2;line-height:1.3}
 .son .danisman b{color:#fff}
 .kimiz dl{margin-top:40px}
 .kimiz dl div{border-top:3px solid var(--acik);padding:20px 0}

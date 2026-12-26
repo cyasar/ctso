@@ -6,7 +6,7 @@
 <title>Mühendishane Kulübü | ÇTSO Ziyareti</title>
 <meta name="description" content="ÇOMÜ Mühendishane Kulübü'nün Çanakkale Ticaret ve Sanayi Odası'na proje önerileri.">
 <link rel="icon" href="assets/img/muhendishane-amblem.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <main id="sahne">
@@ -14,10 +14,15 @@
 <!-- 1 -->
 <section class="slayt kapak" data-baslik="Hayırlı olsun">
   <svg class="harita" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g transform="translate(190 0)"><g id="kapakHarita"></g>
+    <g transform="translate(224 50) scale(.91)"><g id="kapakHarita"></g>
     <path id="kapakRota" class="rota" d=""/>
     <g id="kapakVapur"><use href="#vapur" width="76" height="38" x="-38" y="-30"/></g>
     <g id="kapakYerler"></g></g>
+    <g class="ctso">
+      <path d="M1760 492V640"/><circle cx="1760" cy="492" r="11"/>
+      <image href="assets/img/ctso-logo.svg" x="1650" y="630" width="220" height="220"/>
+      <text x="1760" y="896">Çanakkale Ticaret</text><text x="1760" y="932">ve Sanayi Odası</text>
+    </g>
   </svg>
   <img class="logo" src="assets/img/muhendishane-yatay.png" alt="Çanakkale Onsekiz Mart Üniversitesi Mühendishane Kulübü">
   <div class="kapak-metin">
@@ -272,8 +277,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="vapur" viewBox="0 0 76 38"><path d="M2 22h72l-8 14H10z" fill="#33378f"/><path d="M14 12h46v10H14z" fill="#fff" stroke="#33378f" stroke-width="2"/><path d="M24 4h24v8H24z" fill="#ffb81c"/><path d="M20 17h4m6 0h4m6 0h4m6 0h4" stroke="#33378f" stroke-width="3"/></symbol>
 </defs></svg>
-<script src="js/harita.js"></script>
-<script src="js/ornekler.js"></script>
-<script src="js/sunum.js"></script>
+<script src="js/harita.js?v=3"></script>
+<script src="js/ornekler.js?v=3"></script>
+<script src="js/sunum.js?v=3"></script>
 </body>
 </html>

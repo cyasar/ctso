@@ -26,6 +26,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 - Kulüp haberi: https://muhendislik.comu.edu.tr/arsiv/haberler/muhendishane-kulubu-dekanligimizi-ziyaret-ederek-c-r858.html
 - Milli Teknoloji Kulüpler Birliği: https://tubitak.gov.tr/tr/destekler/bilim-toplum/ulusal-destek-programlari/milli-teknoloji-kulupler-birligi
 - Kıyı çizgisi: © OpenStreetMap katkıcıları (ODbL)
+- ÇTSO logosu: canakkaletso.org.tr (logo hakları ÇTSO'ya aittir)
 - Yazı tipi: Archivo (SIL Open Font License)
 
 Staj ilanları, otopark simülasyonu ve örnek web sitesi temsilîdir.

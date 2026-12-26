@@ -36,6 +36,7 @@ h3{font-size:38px;font-weight:700;line-height:1.2;color:var(--lacivert)}
 .kapak-metin .tarih{font-size:28px;color:var(--soluk);margin-top:18px}
 .atif{position:absolute;left:110px;bottom:28px;font-size:18px;color:var(--soluk)}
 .rota{fill:none;stroke:var(--lacivert);stroke-width:4;stroke-dasharray:4 12;stroke-linecap:round}
+.ctso path{stroke:var(--gunes);stroke-width:4}.ctso circle{fill:var(--gunes)}.harita .ctso text{font-size:28px;text-anchor:middle}
 .harita text{font:650 30px Archivo;fill:#fff}
 .alinti{display:flex;flex-direction:column;justify-content:center}
 .alinti blockquote{font-size:98px;font-weight:720;font-stretch:108%;line-height:1.12;letter-spacing:-.02em;max-width:1640px;text-wrap:balance}

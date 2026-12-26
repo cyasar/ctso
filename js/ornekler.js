@@ -25,7 +25,7 @@ const $id = id => document.getElementById(id);
     if (kapak.classList.contains('aktif')) {
       bas ??= z;
       const f = ((z - bas) / 14000 + .25) % 2, t = f < 1 ? f : 2 - f;
-      koy(t * t * (3 - 2 * t));
+      koy(.2 + .6 * t * t * (3 - 2 * t)); // iskele noktalarının üstüne binmesin
     }
     requestAnimationFrame(kare);
   };

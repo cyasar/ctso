@@ -6,26 +6,31 @@
   let no = 0, konusmaci = null, basla = null;
 
   function olcekle() {
-    const telefon = innerWidth < 760 && innerHeight > innerWidth;
+    // innerWidth telefonda taşan içerikle büyür; ortam sorgusu ve clientWidth güvenilirdir.
+    const kok = document.documentElement, G = kok.clientWidth, Y = kok.clientHeight;
+    const telefon = matchMedia('(max-width:599px)').matches;
     document.documentElement.classList.toggle('telefon', telefon);
+    $('.kapak .harita').setAttribute('viewBox', telefon ? '1120 180 800 780' : '0 0 1920 1080');
     if (telefon) {
       sahne.style.transform = '';
-      document.documentElement.style.setProperty('--k', document.documentElement.clientWidth / 1920);
       return;
     }
-    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
-    const x = (innerWidth - 1920 * k) / 2, y = (innerHeight - 1080 * k) / 2;
+    const k = Math.min(G / 1920, Y / 1080);
+    const x = (G - 1920 * k) / 2, y = (Y - 1080 * k) / 2;
     sahne.style.transform = `translate(${x}px,${y}px) scale(${k})`;
     alt.style.transform = `translate(${x}px,${y + 996 * k}px) scale(${k})`;
   }
 
-  function git(n, yaz = true) {
+  const telefonMu = () => document.documentElement.classList.contains('telefon');
+
+  function git(n, yaz = true, kaydir = true) {
     no = Math.max(0, Math.min(slaytlar.length - 1, n));
     slaytlar.forEach((s, i) => s.classList.toggle('aktif', i === no));
     alt.classList.toggle('koyu', slaytlar[no].classList.contains('koyu'));
     alt.classList.toggle('kapakta', no === 0);
     $('#altVapur').style.left = no / (slaytlar.length - 1) * 100 + '%';
-    $('#sayfa').textContent = `${no + 1} / ${slaytlar.length}`;
+    $('#sayfa').textContent = $('#mobil output').textContent = `${no + 1} / ${slaytlar.length}`;
+    if (kaydir && telefonMu()) slaytlar[no].scrollIntoView();
     if (yaz) history.replaceState(null, '', '#' + (no + 1));
     if (no > 0 && !basla) basla = Date.now();
     document.dispatchEvent(new CustomEvent('slayt', { detail: slaytlar[no] }));
@@ -93,12 +98,21 @@
   addEventListener('hashchange', () => git((parseInt(location.hash.slice(1)) || 1) - 1, false));
   $('#ileri').onclick = () => git(no + 1);
   $('#geri').onclick = () => git(no - 1);
+  const [mGeri, mIleri] = document.querySelectorAll('#mobil button');
+  mGeri.onclick = () => git(no - 1);
+  mIleri.onclick = () => git(no + 1);
+  // Telefonda kaydırdıkça hangi slaytta olunduğunu izle
+  const izleyici = new IntersectionObserver(l => {
+    const g = l.find(e => e.isIntersecting);
+    if (g && telefonMu() && g.target !== slaytlar[no]) git(slaytlar.indexOf(g.target), true, false);
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  slaytlar.forEach(s => izleyici.observe(s));
   let dokun = null;
   addEventListener('touchstart', e => { dokun = e.target.closest('input,select,canvas') ? null : e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => {
-    if (dokun === null || document.documentElement.classList.contains('telefon')) return;
+    if (dokun === null || telefonMu()) return;
     const f = e.changedTouches[0].clientX - dokun;
-    if (Math.abs(f) > 70) git(no + (f < 0 ? 1 : -1));
+    if (Math.abs(f) > 40) git(no + (f < 0 ? 1 : -1));
   });
 
   olcekle();

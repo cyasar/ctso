@@ -179,6 +179,7 @@ $id('vitrin').innerHTML = [
   for (let i = 0; i < 3000; i++) adim();
   ciz();
   window.__sim = { adim, ciz };
+  document.fonts.load('700 32px Archivo').then(ciz);
   let acik = false, son = 0;
   document.addEventListener('slayt', e => { acik = e.detail.contains(c.canvas); if (acik) document.fonts.ready.then(ciz); });
   const kare = z => { if (acik && z - son > 50) { son = z; for (let i = 0; i < 3; i++) adim(); ciz(); } requestAnimationFrame(kare); };

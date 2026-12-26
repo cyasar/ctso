@@ -3,6 +3,7 @@
 :root{--gece:#15173f;--lacivert:#33378f;--mavi:#6b8fcb;--acik:#dfe8f6;--sis:#f1f5fc;--gunes:#ffb81c;--metin:#1c1f4a;--soluk:#51567f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--gece);overflow:hidden}
+html:not(.telefon) body{position:fixed;inset:0;touch-action:pinch-zoom}
 body{font-family:Archivo,"Segoe UI",sans-serif;color:var(--metin);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:4px solid var(--gunes);outline-offset:3px}
@@ -218,11 +219,143 @@ input[type=range]{width:100%;height:56px;margin:14px 0 30px;accent-color:var(--l
 #genel button{border:0;border-radius:10px;background:#fff;color:var(--lacivert);text-align:left;padding:22px;font-size:20px;font-weight:650;min-height:110px;cursor:pointer}
 #genel button[aria-current]{background:var(--gunes)}
 
-/* telefon: slaytlar alt alta */
-.telefon,.telefon body{height:auto;overflow:auto}
-.telefon #sahne{position:static;width:100%;height:auto;overflow:hidden;background:var(--gece)}
-.telefon .slayt{position:relative;inset:auto;width:1920px;height:1080px;visibility:visible;opacity:1;transform:scale(var(--k));transform-origin:0 0;margin-bottom:calc(1080px*(var(--k) - 1) + 10px)}
-.telefon #alt{display:none}
+/* QR */
+.qr{position:absolute;left:560px;top:762px;width:226px;text-align:center}
+.qr img{border-radius:0;box-shadow:none}
+.qr figcaption{margin-top:4px;font-size:22px;font-weight:600;color:var(--metin);white-space:nowrap}
+
+/* dokunmatik gezinme çubuğu */
+#mobil{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;background:var(--gece);color:#fff;border-radius:30px;box-shadow:0 4px 18px #15173f66;font-size:16px;font-weight:600;z-index:5}
+#mobil button{border:0;background:none;width:56px;height:52px;font-size:34px;line-height:1;touch-action:manipulation}
+#mobil output{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.telefon #mobil{display:flex}
+@media (pointer:coarse) and (max-height:520px){#mobil{display:flex}#alt{display:none}}
+
+/* telefon: okunabilir tek sütun */
+.telefon,.telefon body{height:auto;overflow:visible;background:#fff}
+.telefon #sahne{position:static;width:auto;height:auto;overflow:visible}
+.telefon #alt,.telefon .qr{display:none}
+.telefon .slayt{position:relative;inset:auto;visibility:visible;opacity:1;transition:none;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:100svh;padding:44px 22px 88px;font-size:17px;border-bottom:1px solid var(--acik);overflow:hidden}
+.telefon .slayt>*{width:100%}
+.telefon h2,.telefon .pazar h2,.telefon .sehir h2{font-size:31px;max-width:none;white-space:normal}
+.telefon h3{font-size:20px}
+.telefon .no{font-size:16px;margin-bottom:8px}
+.telefon .giris,.telefon .sol .giris{font-size:17px;margin:16px 0}
+.telefon .buyuk{font-size:21px}
+.telefon .ipucu{font-size:14px}
+.telefon .dugme{font-size:17px;padding:14px 22px;width:auto;align-self:flex-start}
+.telefon .kapak{justify-content:flex-start;padding-top:24px}
+.telefon .kapak .logo{position:static;width:230px;margin-left:-14px}
+.telefon .kapak-metin{position:static;width:auto}
+.telefon .kapak h1{font-size:44px}
+.telefon .kapak-metin p{font-size:18px;margin-top:16px}
+.telefon .kapak-metin .sunan,.telefon .kapak-metin .tarih{font-size:15px;margin-top:14px}
+.telefon .sunan b{font-size:22px}
+.telefon .kapak .harita{position:static;order:5;height:auto;margin:20px -22px 0;width:calc(100% + 44px)}
+.telefon .atif{position:static;order:6;font-size:12px;margin-top:8px}
+.telefon .alinti blockquote{font-size:35px}
+.telefon .alinti .kaynak{font-size:15px;margin:22px 0 34px}
+.telefon .amacimiz h2{font-size:42px}
+.telefon .amac{font-size:21px;margin-top:18px}
+.telefon .ucluk{grid-template-columns:1fr;gap:20px;margin-top:30px}
+.telefon .ucluk div{border-top-width:4px;padding-top:12px}
+.telefon .ucluk h3{font-size:21px;margin-bottom:4px}
+.telefon .ucluk p{font-size:17px}
+.telefon .kimiz{justify-content:flex-start}
+.telefon .kimiz .sol img{width:250px;margin-left:-16px}
+.telefon .danisman{font-size:14px}
+.telefon .danisman b{font-size:19px}
+.telefon .kimiz .danisman{margin:0 0 12px}
+.telefon .kimiz h2{margin-top:14px}
+.telefon .kimiz dl{margin-top:18px}
+.telefon .kimiz dl div{padding:12px 0}
+.telefon .kimiz dt{font-size:20px}
+.telefon .kimiz dd{font-size:16px}
+.telefon .esler{margin-top:18px}
+.telefon .es{display:block;height:auto;font-size:17px;padding:10px 0 10px 14px;margin:0 0 8px;border-left:4px solid var(--mavi)}
+.telefon .es.bas,.telefon .es i{display:none}
+.telefon .es span{display:block}
+.telefon .es span:last-child{margin-top:3px}
+.telefon .es span:last-child:before{content:"ÇTSO: ";font-weight:500;color:var(--soluk)}
+.telefon .es.ilke{border-color:var(--gunes)}
+.telefon .es.ilke span:last-child:before{content:""}
+.telefon .adimlar{grid-template-columns:1fr;margin-top:26px}
+.telefon .adimlar li{border:0;padding:0 0 20px 52px}
+.telefon .adimlar li:before{top:0;width:36px;height:36px;font-size:18px}
+.telefon .adimlar h3{font-size:21px;margin:4px 0}
+.telefon .iki-serit{position:static;grid-template-columns:1fr;gap:14px;padding:18px 20px}
+.telefon .canli{grid-template-columns:1fr;gap:20px;margin-top:20px}
+.telefon form label{font-size:15px;margin-bottom:12px}
+.telefon form input,.telefon form select{height:48px;font-size:17px;padding:0 12px;margin-top:4px}
+.telefon form .dugme{width:100%;margin:4px 0 10px}
+.telefon .tarayici{height:auto}
+.telefon .cubuk{font-size:13px;padding:8px;gap:8px}
+.telefon .cubuk span{padding:6px 10px;overflow-wrap:anywhere}
+.telefon .cubuk button{padding:10px 12px}
+.telefon #site .ust{padding:12px 16px;font-size:13px;gap:10px}
+.telefon #site .ust b{font-size:15px}
+.telefon #site .ust span{word-spacing:5px}
+.telefon #site .kahraman{grid-template-columns:1fr 84px;padding:24px 16px;gap:12px}
+.telefon #site .kahraman strong{font-size:29px}
+.telefon #site .kahraman p{font-size:15px;margin:8px 0 12px}
+.telefon #site .kahraman em{font-size:14px;padding:8px 14px}
+.telefon #site .kahraman svg{width:84px;height:84px}
+.telefon #site .hizmet{grid-template-columns:1fr;gap:10px;padding:16px}
+.telefon #site .hizmet b{font-size:16px}
+.telefon #site .hizmet p{font-size:14px}
+.telefon .evre li{padding:8px 0 8px 14px;border-left-width:4px}
+.telefon .evre b{font-size:18px}
+.telefon .vitrin{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.telefon .urun{padding:12px}
+.telefon .urun svg{height:84px;margin-bottom:6px}
+.telefon .urun b{font-size:16px}
+.telefon .urun span{font-size:14px}
+.telefon .staj{grid-template-columns:1fr;gap:10px;margin-top:20px}
+.telefon .cipler{gap:8px;margin:12px 0}
+.telefon .cipler button{font-size:15px;padding:9px 14px}
+.telefon .staj h3 small{font-size:14px}
+.telefon #ilanlar{height:590px;margin-top:6px}
+.telefon #ilanlar li{grid-template-columns:1fr 50px 48px;gap:10px}
+.telefon #ilanlar b{font-size:16px}
+.telefon #ilanlar small{font-size:13px;display:block;line-height:1.3}
+.telefon #ilanlar .cizgi{height:8px}
+.telefon .moduller{font-size:17px;gap:2px 20px;margin-bottom:20px}
+.telefon figure{margin-top:24px}
+.telefon figure img{border-radius:10px}
+.telefon figcaption{font-size:13px;margin-top:8px}
+.telefon .akis{grid-template-columns:1fr;margin-top:22px}
+.telefon .akis span{min-height:0;padding:14px 18px;font-size:17px;border-radius:10px}
+.telefon .akis i{width:4px;height:14px;margin-left:28px}
+.telefon .alanlar{grid-template-columns:1fr;gap:12px;margin-top:26px}
+.telefon .alanlar div{border-top-width:2px;padding-top:10px}
+.telefon .alanlar h3{font-size:18px;margin-bottom:2px}
+.telefon .alanlar p{font-size:16px}
+.telefon .sim{grid-template-columns:1fr;gap:18px;margin-top:20px}
+.telefon .sim canvas{width:100%;height:auto}
+.telefon .sim-yan label{font-size:17px}
+.telefon input[type=range]{height:44px;margin:4px 0 10px}
+.telefon .sayac{margin-bottom:12px}
+.telefon .sayac strong{font-size:60px}
+.telefon .sayac.kucuk strong{font-size:32px}
+.telefon .roller{grid-template-columns:1fr;gap:12px;margin:24px 0}
+.telefon .roller div{min-height:0;padding:18px 20px}
+.telefon .roller h3,.telefon .roller .one h3{font-size:22px;margin-bottom:4px}
+.telefon .roller .one p{font-size:17px}
+.telefon .takvim{margin:22px 0 6px;padding:0}
+.telefon .gunler{display:none}
+.telefon .serit{margin:0 0 12px;width:auto;height:auto;padding:14px 16px;white-space:normal;counter-reset:g calc(var(--b) + var(--s))}
+.telefon .serit:before{content:counter(g) ". güne kadar";font-size:14px;font-weight:600}
+.telefon .serit b{font-size:19px}
+.telefon .serit p{font-size:15px}
+.telefon .rica{margin-top:22px}
+.telefon .rica div{display:block;height:auto;padding:18px 0}
+.telefon .rica strong{font-size:29px}
+.telefon .rica p{font-size:18px;margin-top:6px}
+.telefon .son h2{font-size:44px;margin-top:0}
+.telefon .son .harita{opacity:.45;height:100%;width:100%}
+.telefon .son .buyuk{margin-top:18px}
+.telefon .son img{position:relative;left:0;bottom:0;width:190px;height:auto;margin:28px 0 18px;padding:6px}
+.telefon .kisiler{position:relative;left:0;bottom:0;height:auto;gap:12px}
 
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -231,6 +364,6 @@ input[type=range]{width:100%;height:56px;margin:14px 0 30px;accent-color:var(--l
   #sahne{position:static;transform:none!important;height:auto;overflow:visible}
   .slayt{position:relative;inset:auto;width:1920px;height:1080px;visibility:visible;opacity:1;break-after:page;overflow:hidden}
   .slayt:last-child{break-after:auto}
-  #alt,#genel{display:none!important}
+  #alt,#genel,#mobil{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
